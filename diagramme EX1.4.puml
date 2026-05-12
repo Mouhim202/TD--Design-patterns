@@ -1,0 +1,25 @@
+@startuml
+title 4 — Observer
+
+interface IObserver {
+  + update(int score):void
+}
+
+class Joueur{
+    -score:int
+    +addObserver(Observer)
+    +notifyObservers()
+}
+class Couloir{
+}
+class Camera{
+}
+class Gardien{
+}
+
+Joueur --> IObserver : notifie
+class  Couloir extends IObserver
+class  Camera extends IObserver
+class  Gardien extends IObserver
+@enduml
+

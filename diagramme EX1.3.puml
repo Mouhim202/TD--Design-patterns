@@ -1,0 +1,22 @@
+@startuml
+title 3 — Decorator
+interface IComposant {
+  + traitement():void
+}
+
+class ComposantConcret{
+    + traitement():void
+}
+class DecoratorConcret{
+    + traitement():void
+}
+abstract class Decorator{
+    -composant:IComposant
+    + draw(): void
+}
+
+class ComposantConcret extends IComposant
+class Decorator extends IComposant
+class DecoratorConcret extends Decorator
+@enduml
+

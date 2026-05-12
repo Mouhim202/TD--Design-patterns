@@ -1,0 +1,44 @@
+@startuml
+interface IFiltre {
+  + filter(int[]): int[]
+}
+
+class FiltreA implements IFiltre {
+  + filter(int[]): int[]
+}
+
+class FiltreB implements IFiltre {
+  + filter(int[]): int[]
+}
+
+class FiltreAdapter implements IFiltre {
+  - adaptee: ImplNonStandard
+  + filter(int[]): int[]
+}
+
+class ImplNonStandard {
+  + appliquerFiltre(String, int[]): int[]
+}
+
+FiltreAdapter --> ImplNonStandard : délègue
+
+abstract class CompresseurAbstrait {
+  + compresser(int[]): int[]
+  # etape1(int[]): int[]
+  # etape2(int[]): int[]
+}
+
+class CompresseurJPEG extends CompresseurAbstrait
+class CompresseurPNG extends CompresseurAbstrait
+
+class ImageProcessor {
+  - filtre: IFiltre
+  - compresseur: CompresseurAbstrait
+  + setFiltre(IFiltre): void
+  + filter(int[]): int[]
+  + compresser(int[]): int[]
+}
+
+ImageProcessor --> IFiltre
+ImageProcessor --> CompresseurAbstrait
+@enduml

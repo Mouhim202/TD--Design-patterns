@@ -1,0 +1,30 @@
+@startuml
+title 2 — Template Method + Factory Method
+
+abstract class Plugin {
+   +algorithme():void
+   #partie1(): void
+   #partie2(): void
+
+}
+abstract class PluginFactory {
+   +createPlugin():Plugin
+
+
+}
+class ConcretePluginFactory{
+   +createPlugin():Plugin
+}
+
+class ConcretePlugin{
+    #partie1(): void
+    #partie2(): void
+}
+ ConcretePluginFactory-->ConcretePlugin  : crée
+class ConcretePlugin extends Plugin
+class ConcretePluginFactory extends PluginFactory
+
+
+
+@enduml
+
